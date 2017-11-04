@@ -74,7 +74,7 @@ Notice InstanceId appears in the first column.
 
 There's two ways to take down a node: ``deallocate`` or ``delete``.  Neither state charges us money for compute.  ``deallocate`` will keep the root filesystem state and you can start it later (we will be charged for disk).  Annoyingly, it will continue to appear in SSH connection information.  ``delete`` will delete the root filesystem of that node, it will no longer show up in the list, and you won't be able to start it again.  
 
-If you ran Kenneth's setup script, then you can just SSH into the node and literally run ``deallocate`` or ``delete``.  **Therefore I recommend that you put ``deallocate`` or ``delete`` at the end of your job script.**
+If you ran ``vmss_setup.sh``, then you can just SSH into the node and literally run ``deallocate`` or ``delete``.  **Therefore I recommend that you put ``deallocate`` or ``delete`` at the end of your job script.**
 ```bash
 #From inside VM
 delete
