@@ -2,7 +2,7 @@
 
 Install the Azure command line tool: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli
 
-This guide assumes you received ``~/.azure`` from Kenneth or have run ``az login''.  
+This guide assumes you received ``~/.azure`` from Kenneth or have run ``az login``.   The prebuilt machine images will only work with the subscription from Kenneth.  
 
 # Machine shopping
 
