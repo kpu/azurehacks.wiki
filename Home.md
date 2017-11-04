@@ -2,7 +2,7 @@
 
 Install the Azure command line tool: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli
 
-You will need command-line credentials.  If @kpu sent you here, get ``~/.azure`` separately.
+This guide assumes you received ``~/.azure`` from Kenneth or have run ``az login''.  
 
 # Machine shopping
 
