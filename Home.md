@@ -218,3 +218,7 @@ Put this in your ``~/.ssh/config`` file to avoid timeouts
  Host *
   ServerAliveInterval 60
 ```
+## Cannot do git clone on the shared file system
+If you see errors like this:
+    error: chmod on /share/bhaddow/code/marian/marian-dev/.git/config.lock failed: Operation not permitted
+when running `git clone` on the shared file systems, then adding `uid=1000,gid=1000` to the mount line in `/etc/fstab` and re-mounting should enable you to check out code.
