@@ -24,7 +24,7 @@ Make sure you have an SSH key.
 
 Create a resource group.  This bundles storage, VMs, network, etc into one thing.  The nice property here is that people will know what stuff is yours.  And you can delete the whole thing atomically.  You might want to have multiple of these to separate experiments.  Please put your name in the name of the group so Kenneth knows who to blame.  
 ```bash
-az group create -l westus2 -n ${USER}-foo
+az group create -l southcentralus -n ${USER}-foo
 ```
 
 If you want to delete everything under that (including stopping VMs), you can do
