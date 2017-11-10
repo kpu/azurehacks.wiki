@@ -42,7 +42,8 @@ azurehacks/vmss_create.sh --resource-group ${USER}-foo \
   --name ${USER}-scale --ssh-key-value ~/.ssh/id_rsa.pub \ 
   --instance-count 2 --vm-sku Standard_H16 \
   --image /subscriptions/$(cut -d \" -f 6 .azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/base20171026
-````
+```
+Note that this image is in `southcentralus`.  If you want a machine in another region, see the section on copying an image to another region.  Otherwise you will get a message `The template deployment`...
 
 This internally called (so you don't have to)
 ```bash
@@ -171,6 +172,34 @@ See https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-lin
 sudo waagent -deprovision -force
 ```
 (without the +user) in the guest.  If you leave your home directory there, any authorized SSH keys you setup will continue to work.  
+
+## Copying image to another region
+```bash
+  #Get the disk name from the image name
+  disk=$(az image show -g heafield-imaging -n base20171026 --query storageProfile.osDisk.managedDisk.id -o tsv)
+  #Get a shared access signature
+  sas="$(az disk grant-access -g heafield-imaging --duration-in-seconds 3600 -n $(cut -d / -f 9 <<<$disk) --query accessSas -o tsv)"
+
+  #Create a destination storage account
+  dest_group=${USER}-test
+  az group create -l eastus --name $dest_group
+  dest_storage=${USER}images #Must be globally unique. 
+  az storage account create -g $dest_group --name $dest_storage --sku Standard_LRS --kind Storage -l eastus
+  export AZURE_STORAGE_CONNECTION_STRING=$(az storage account show-connection-string -g $dest_group -n $dest_storage --query connectionString -o tsv)
+  az storage container create --name vhds
+
+  #Copy!
+  #The file has to end with .vhd!
+  az storage blob copy start --source-uri "$sas" --destination-blob foo.vhd --destination-container vhds
+
+  #Progress report (will change from pending to success)
+  az storage blob show --container-name vhds -n foo.vhd --query properties.copy
+
+  #Wait here until the progress completes
+
+  az snapshot create -g $dest_group -n base20170727 -l eastus --source https://${dest_storage}.blob.core.windows.net/vhds/foo.vhd
+  az image create -g $dest_group -n base20170727 --os-type Linux --source /subscriptions/$(cut -d \" -f 6 .azure/azureProfile.json)/resourceGroups/$dest_group/providers/Microsoft.Compute/snapshots/base20170727
+```
 
 # Admin info
 
