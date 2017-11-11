@@ -2,7 +2,7 @@
 
 Install the Azure command line tool: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli .  If you're in Edinburgh, this is already installed on gna.  
 
-This guide assumes you received ``~/.azure`` from Kenneth or have run ``az login``.   The prebuilt machine images will only work with the subscription from Kenneth.  
+This guide assumes you received ``~/.azure`` from Kenneth or have run ``az login`` (if you have portal access).  
 
 # Machine shopping
 
