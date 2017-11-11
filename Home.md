@@ -175,30 +175,30 @@ sudo waagent -deprovision -force
 
 ## Copying image to another region
 ```bash
-  #Get the disk name from the image name
-  disk=$(az image show -g heafield-imaging -n base20171026 --query storageProfile.osDisk.managedDisk.id -o tsv)
-  #Get a shared access signature
-  sas="$(az disk grant-access -g heafield-imaging --duration-in-seconds 3600 -n $(cut -d / -f 9 <<<$disk) --query accessSas -o tsv)"
+#Get the disk name from the image name
+disk=$(az image show -g heafield-imaging -n base20171026 --query storageProfile.osDisk.managedDisk.id -o tsv)
+#Get a shared access signature
+sas="$(az disk grant-access -g heafield-imaging --duration-in-seconds 3600 -n $(cut -d / -f 9 <<<$disk) --query accessSas -o tsv)"
 
-  #Create a destination storage account
-  dest_group=${USER}-test
-  az group create -l eastus --name $dest_group
-  dest_storage=${USER}images #Must be globally unique. 
-  az storage account create -g $dest_group --name $dest_storage --sku Standard_LRS --kind Storage -l eastus
-  export AZURE_STORAGE_CONNECTION_STRING=$(az storage account show-connection-string -g $dest_group -n $dest_storage --query connectionString -o tsv)
-  az storage container create --name vhds
+#Create a destination storage account
+dest_group=${USER}-test
+az group create -l eastus --name $dest_group
+dest_storage=${USER}images #Must be globally unique. 
+az storage account create -g $dest_group --name $dest_storage --sku Standard_LRS --kind Storage -l eastus
+export AZURE_STORAGE_CONNECTION_STRING=$(az storage account show-connection-string -g $dest_group -n $dest_storage --query connectionString -o tsv)
+az storage container create --name vhds
 
-  #Copy!
-  #The file has to end with .vhd!
-  az storage blob copy start --source-uri "$sas" --destination-blob foo.vhd --destination-container vhds
+#Copy!
+#The file has to end with .vhd!
+az storage blob copy start --source-uri "$sas" --destination-blob foo.vhd --destination-container vhds
 
-  #Progress report (will change from pending to success)
-  az storage blob show --container-name vhds -n foo.vhd --query properties.copy
+#Progress report (will change from pending to success)
+az storage blob show --container-name vhds -n foo.vhd --query properties.copy
 
-  #Wait here until the progress completes
+#Wait here until the progress completes
 
-  az snapshot create -g $dest_group -n base20170727 -l eastus --source https://${dest_storage}.blob.core.windows.net/vhds/foo.vhd
-  az image create -g $dest_group -n base20170727 --os-type Linux --source /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/$dest_group/providers/Microsoft.Compute/snapshots/base20170727
+az snapshot create -g $dest_group -n base20170727 -l eastus --source https://${dest_storage}.blob.core.windows.net/vhds/foo.vhd
+az image create -g $dest_group -n base20170727 --os-type Linux --source /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/$dest_group/providers/Microsoft.Compute/snapshots/base20170727
 ```
 
 # Admin info
