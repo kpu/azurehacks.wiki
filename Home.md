@@ -28,6 +28,7 @@ Create a resource group.  This bundles storage, VMs, network, etc into one thing
 ```bash
 az group create -l westus2 -n ${USER}-foo
 ```
+Notice how I've selected region ``westus2''.  Anything else you create in that resource group will default to that region.  
 
 If you want to delete everything under that (including stopping VMs), you can do
 ```bash
@@ -48,7 +49,7 @@ azurehacks/vmss_create.sh --resource-group ${USER}-foo \
   -l westus2 \
   --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20171111-westus2
 ```
-Notice how the location appears twice: `-l westus2` and the image ends with `20171111-westus2`.  The base image has to be in the same region as the place you launch your VM (otherwise you will get a message `The template deployment`... failed).  Other regions you where I've copied the base image are `eastus` and `southcentralus`.  If you want more choices than those options, see the section "Copying image to another region".  
+The region appears twice: `-l westus2` and the image ends with `20171111-westus2`.  The base image has to be in the same region as the place you launch your VM (otherwise you will get a message `The template deployment`... failed).  Other regions you where I've copied the base image are `eastus` and `southcentralus`.  If you want more choices than those options, see the section "Copying image to another region".  
 
 This internally called (so you don't have to)
 ```bash
