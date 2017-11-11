@@ -113,7 +113,7 @@ Edit this command.  You probably want to change the hostname.  Notice I've also 
 az vm create --resource-group ${USER}-foo --name hostname \
   --storage-sku Standard_LRS --size Standard_NV6 \
   --admin-username $USER --ssh-key-value ~/.ssh/id_rsa.pub \
-  --image /subscriptions/$(cut -d \" -f 6 .azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/base20171026
+  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/base20171026
 ```
 
 That will take about a minute to run and then print a JSON object including a public IP address.  
