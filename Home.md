@@ -175,30 +175,32 @@ sudo waagent -deprovision -force
 
 ## Copying image to another region
 ```bash
-#Get the disk name from the image name
-disk=$(az image show -g heafield-imaging -n base20171026 --query storageProfile.osDisk.managedDisk.id -o tsv)
-#Get a shared access signature
-sas="$(az disk grant-access -g heafield-imaging --duration-in-seconds 3600 -n $(cut -d / -f 9 <<<$disk) --query accessSas -o tsv)"
-
+dest_region=eastus
+image=base20171026
 #Create a destination storage account
 dest_group=${USER}-test
-az group create -l eastus --name $dest_group
+az group create -l $dest_region --name $dest_group
 dest_storage=${USER}images #Must be globally unique. 
-az storage account create -g $dest_group --name $dest_storage --sku Standard_LRS --kind Storage -l eastus
+az storage account create -g $dest_group --name $dest_storage --sku Standard_LRS --kind Storage -l $dest_region
 export AZURE_STORAGE_CONNECTION_STRING=$(az storage account show-connection-string -g $dest_group -n $dest_storage --query connectionString -o tsv)
 az storage container create --name vhds
 
+#Get the disk name from the image name
+disk=$(az image show -g heafield-imaging -n $image --query storageProfile.osDisk.managedDisk.id -o tsv)
+#Get a shared access signature
+sas="$(az disk grant-access -g heafield-imaging --duration-in-seconds 3600 -n $(cut -d / -f 9 <<<$disk) --query accessSas -o tsv)"
+
 #Copy!
 #The file has to end with .vhd!
-az storage blob copy start --source-uri "$sas" --destination-blob foo.vhd --destination-container vhds
+az storage blob copy start --source-uri "$sas" --destination-blob $image.vhd --destination-container vhds
 
-#Progress report (will change from pending to success)
-az storage blob show --container-name vhds -n foo.vhd --query properties.copy
+#Wait for copy to complete
+while sleep 2; do status=$(az storage blob show --container-name vhds -n $image.vhd --query properties.copy -o tsv); if [ $(cut -f 5 <<<"$status") == "pending" ]; then cut -f 5 <<<"$status"; else break; fi; done
 
 #Wait here until the progress completes
 
-az snapshot create -g $dest_group -n base20170727 -l eastus --source https://${dest_storage}.blob.core.windows.net/vhds/foo.vhd
-az image create -g $dest_group -n base20170727 --os-type Linux --source /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/$dest_group/providers/Microsoft.Compute/snapshots/base20170727
+az snapshot create -g $dest_group -n $image -l $dest_region --source https://${dest_storage}.blob.core.windows.net/vhds/$image.vhd
+az image create -g $dest_group -n $image --os-type Linux --source /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/$dest_group/providers/Microsoft.Compute/snapshots/$image
 ```
 
 # Admin info
