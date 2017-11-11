@@ -20,8 +20,6 @@ Azure's multi-GPU performance is terrible for some reason.  Therefore we recomme
 
 # Resource groups
 
-Make sure you have an SSH key. 
-
 Create a resource group.  This bundles storage, VMs, network, etc into one thing.  The nice property here is that people will know what stuff is yours.  And you can delete the whole thing atomically.  You might want to have multiple of these to separate experiments.  Please put your name in the name of the group so Kenneth knows who to blame.  
 ```bash
 az group create -l southcentralus -n ${USER}-foo
@@ -36,12 +34,14 @@ az group delete -n ${USER}-foo
 
 Scale sets are the preferred way to use one or more machines.  You can launch a bunch of machines from the same image and scale them up/down.  
 
+Make sure you have an SSH key.  I assume the public key is in `~/.ssh/id_rsa.pub`.  
+
 Create a scale set.  This one launches with 2 nodes.  Get ``azurehacks`` from https://github.com/kpu/azurehacks .  Choose your instance type, such as ``Standard_NV6`` for a GPU or ``Standard_H16`` for a 16-core machine.  
 ```bash
 azurehacks/vmss_create.sh --resource-group ${USER}-foo \
   --name ${USER}-scale --ssh-key-value ~/.ssh/id_rsa.pub \ 
   --instance-count 2 --vm-sku Standard_H16 \
-  --image /subscriptions/$(cut -d \" -f 6 .azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/base20171026
+  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/base20171026
 ```
 Note that this image is in `southcentralus`.  If you want a machine in another region, see the section on copying an image to another region.  Otherwise you will get a message `The template deployment`...
 
@@ -198,7 +198,7 @@ sudo waagent -deprovision -force
   #Wait here until the progress completes
 
   az snapshot create -g $dest_group -n base20170727 -l eastus --source https://${dest_storage}.blob.core.windows.net/vhds/foo.vhd
-  az image create -g $dest_group -n base20170727 --os-type Linux --source /subscriptions/$(cut -d \" -f 6 .azure/azureProfile.json)/resourceGroups/$dest_group/providers/Microsoft.Compute/snapshots/base20170727
+  az image create -g $dest_group -n base20170727 --os-type Linux --source /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/$dest_group/providers/Microsoft.Compute/snapshots/base20170727
 ```
 
 # Admin info
