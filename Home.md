@@ -236,7 +236,7 @@ sudo apt-get upgrade
 sudo apt-get dist-upgrade
 sudo apt autoremove
 sudo dpkg -i libcudnn5_5.1.5-1+cuda8.0_amd64.deb libcudnn5-dev_5.1.5-1+cuda8.0_amd64.deb cuda-repo-ubuntu1604_8.0.44-1_amd64.deb
-sudo apt-get install nvidia-385 nvidia-385-dev nvidia-cuda-dev nvidia-cuda-toolkit cmake libboost-all-dev libz-dev doxygen bc python-pip python-numpy python-numexpr cython python-tables unzip parallel google-perftools
+sudo apt-get install nvidia-385 nvidia-385-dev nvidia-cuda-dev nvidia-cuda-toolkit cmake libboost-all-dev libz-dev doxygen bc python-pip python-numpy python-numexpr cython python-tables unzip parallel google-perftools libgoogle-perftools-dev
 ```
 Note that Ubuntu server 16.04 does not have a theano package.  
 
