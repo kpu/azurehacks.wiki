@@ -22,7 +22,7 @@ Azure's multi-GPU performance is terrible for some reason.  Therefore we recomme
 
 Create a resource group.  This bundles storage, VMs, network, etc into one thing.  The nice property here is that people will know what stuff is yours.  And you can delete the whole thing atomically.  You might want to have multiple of these to separate experiments.  Please put your name in the name of the group so Kenneth knows who to blame.  
 ```bash
-az group create -l southcentralus -n ${USER}-foo
+az group create -l westus2 -n ${USER}-foo
 ```
 
 If you want to delete everything under that (including stopping VMs), you can do
@@ -41,9 +41,10 @@ Create a scale set.  This one launches with 2 nodes.  Get ``azurehacks`` from ht
 azurehacks/vmss_create.sh --resource-group ${USER}-foo \
   --name ${USER}-scale --ssh-key-value ~/.ssh/id_rsa.pub \ 
   --instance-count 2 --vm-sku Standard_H16 \
-  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/base20171026
+  -l westus2 \
+  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20171111-westus2
 ```
-Note that this image is in `southcentralus`.  If you want a machine in another region, see the section on copying an image to another region.  Otherwise you will get a message `The template deployment`...
+Notice how the location appears twice: `-l westus2` and the image ends with `20171111-westus2`.  The base image has to be in the same region as the place you launch your VM (otherwise you will get a message `The template deployment`... failed).  Other regions you where I've copied the base image are `eastus` and `southcentralus`.  If you want more choices than those options, see the section "Copying image to another region".  
 
 This internally called (so you don't have to)
 ```bash
