@@ -18,6 +18,10 @@ Azure has two GPU models: M60 (they call it NV6) and K80 (they call it NC6).  Th
 
 Azure's multi-GPU performance is terrible for some reason.  Therefore we recommend lots of single-GPU instances.  If you'd like to verify Azure's terrible multi-GPU performance even with independent processes, here's how.  It's 6 cores per GPU.  So Standard_NV6 is one GPU, Standard_NV12 is two GPUs, and Standard_NV24 is four GPUs.  
 
+## Regions
+
+Azure has a bunch of different data centers.  The ones we use most often are ``westus2``, ``eastus'', and ``southcentralus''.  GPUs are cheapest in ``westus2''.  
+
 # Resource groups
 
 Create a resource group.  This bundles storage, VMs, network, etc into one thing.  The nice property here is that people will know what stuff is yours.  And you can delete the whole thing atomically.  You might want to have multiple of these to separate experiments.  Please put your name in the name of the group so Kenneth knows who to blame.  
