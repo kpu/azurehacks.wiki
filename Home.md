@@ -140,7 +140,7 @@ You can start it again later like so
 az vm start --resource-group ${USER}-foo --name hostname
 ```
 
-If you don't ever need the machine again (i.e. all your files are on /share), clean up the resource group.  
+If you don't ever need the machine again (i.e. all your files are on ``/share``), clean up the resource group.  
 ```bash
 az group delete -n ${USER}-foo
 ```
@@ -150,7 +150,7 @@ az group delete -n ${USER}-foo
 Each machine is separate.  We've added a windows fileshare to the base image.  
 
 * ``/`` which includes your home directory, is part of the VM image.  This will persist across starts and stops of the same VM.
-* ``/share`` is a filesystem shared across the whole group.  But it's CIFS which means no symlinks and no chmod :-(.  Also, it's crazy slow.   
+* ``/share`` is a filesystem shared across the whole group.  But it's CIFS which means no symlinks and no chmod :-(.  Also, it's crazy slow.  Only available for machines in ``southcentralus``.   
 * ``/mnt`` is local to the machine it's running on.  This will go away when you leave the machine.  
 
 ### Blob storage
