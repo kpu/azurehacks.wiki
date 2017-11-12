@@ -119,7 +119,8 @@ Edit this command.  You probably want to change the hostname.  Notice I've also 
 az vm create --resource-group ${USER}-foo --name hostname \
   --storage-sku Standard_LRS --size Standard_NV6 \
   --admin-username $USER --ssh-key-value ~/.ssh/id_rsa.pub \
-  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/base20171026
+  -l westus2 \
+  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20171111-westus2
 ```
 
 That will take about a minute to run and then print a JSON object including a public IP address.  
@@ -180,21 +181,7 @@ sudo waagent -deprovision -force
 (without the +user) in the guest.  If you leave your home directory there, any authorized SSH keys you setup will continue to work.  
 
 ## Copying image to another region
-```bash
-dest_region=eastus
-image=base20171026
-#Create a destination storage account
-dest_group=${USER}-test
-az group create -l $dest_region --name $dest_group
-dest_storage=${USER}images #Must be globally unique. 
-az storage account create -g $dest_group --name $dest_storage --sku Standard_LRS --kind Storage -l $dest_region
-export AZURE_STORAGE_CONNECTION_STRING=$(az storage account show-connection-string -g $dest_group -n $dest_storage --query connectionString -o tsv)
-az storage container create --name vhds
-
-#Get the disk name from the image name
-disk=$(az image show -g heafield-imaging -n $image --query storageProfile.osDisk.managedDisk.id -o tsv)
-#Get a shared access signature
-sas="$(az disk grant-access -g heafield-imaging --duration-in-seconds 3600 -n $(cut -d / -f 9 <<<$disk) --query accessSas -o tsv)"
+Edit ``azurehacks/copy_image.sh`` to your liking.  
 
 #Copy!
 #The file has to end with .vhd!
