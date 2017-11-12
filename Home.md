@@ -181,20 +181,7 @@ sudo waagent -deprovision -force
 (without the +user) in the guest.  If you leave your home directory there, any authorized SSH keys you setup will continue to work.  
 
 ## Copying image to another region
-Edit ``azurehacks/copy_image.sh`` to your liking.  
-
-#Copy!
-#The file has to end with .vhd!
-az storage blob copy start --source-uri "$sas" --destination-blob $image.vhd --destination-container vhds
-
-#Wait for copy to complete
-while sleep 2; do status=$(az storage blob show --container-name vhds -n $image.vhd --query properties.copy -o tsv); if [ $(cut -f 5 <<<"$status") == "pending" ]; then cut -f 5 <<<"$status"; else break; fi; done
-
-#Wait here until the progress completes
-
-az snapshot create -g $dest_group -n $image -l $dest_region --source https://${dest_storage}.blob.core.windows.net/vhds/$image.vhd
-az image create -g $dest_group -n $image --os-type Linux --source /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/$dest_group/providers/Microsoft.Compute/snapshots/$image
-```
+Edit ``azurehacks/copy_image.sh`` to your liking.  If you just want Kenneth's image, edit ``dest_region`` and run.  
 
 # Admin info
 
