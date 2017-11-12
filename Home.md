@@ -28,7 +28,7 @@ Create a resource group.  This bundles storage, VMs, network, etc into one thing
 ```bash
 az group create -l westus2 -n ${USER}-foo
 ```
-Notice how I've selected region ``westus2''.  Anything else you create in that resource group will default to that region.  
+Notice how I've selected region ``westus2``.  Anything else you create in that resource group will default to that region.  
 
 If you want to delete everything under that (including stopping VMs), you can do
 ```bash
