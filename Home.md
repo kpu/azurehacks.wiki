@@ -20,7 +20,7 @@ Azure's multi-GPU performance is terrible for some reason.  Therefore we recomme
 
 ## Regions
 
-Azure has a bunch of different data centers.  The ones we use most often are ``westus2``, ``eastus'', and ``southcentralus''.  GPUs are cheapest in ``westus2''.  
+Azure has a bunch of different data centers.  The ones we use most often are ``westus2``, ``eastus``, and ``southcentralus``.  GPUs are cheapest in ``westus2``; K80s cost the same in ``eastus``.  
 
 # Resource groups
 
