@@ -213,11 +213,11 @@ scp cuda-repo-ubuntu1604_9.0.176-1_amd64.deb libcudnn7_7.0.3.11-1+cuda9.0_amd64.
 ```
 Install:
 ```bash
+sudo dpkg -i cuda-repo-ubuntu1604_9.0.176-1_amd64.deb libcudnn7_7.0.3.11-1+cuda9.0_amd64.deb libcudnn7-dev_7.0.3.11-1+cuda9.0_amd64.deb
 sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get dist-upgrade
 sudo apt autoremove
-sudo dpkg -i cuda-repo-ubuntu1604_9.0.176-1_amd64.deb libcudnn7_7.0.3.11-1+cuda9.0_amd64.deb libcudnn7-dev_7.0.3.11-1+cuda9.0_amd64.deb
 sudo apt-key adv --fetch-keys http://developer.download.nvidia.com/compute/cuda/repos/ubuntu1604/x86_64/7fa2af80.pub
 sudo apt-get install nvidia-384 nvidia-384-dev cuda-9-0 cmake libboost-all-dev zlib1g-dev doxygen bc python-pip python-numpy python-numexpr cython python-tables unzip parallel google-perftools libgoogle-perftools-dev python-websocket python3-websocket pv
 ```
