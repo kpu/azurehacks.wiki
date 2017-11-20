@@ -211,6 +211,8 @@ Copy cudnn (you probably want to upgrade):
 ```bash
 scp cuda-repo-ubuntu1604_9.0.176-1_amd64.deb libcudnn7_7.0.3.11-1+cuda9.0_amd64.deb libcudnn7-dev_7.0.3.11-1+cuda9.0_amd64.deb user@ip:
 ```
+If you're part of Edinburgh machine translation group, these are found in `/fs/gna0/rsennrich/tools/cuda`
+
 Install:
 ```bash
 sudo dpkg -i cuda-repo-ubuntu1604_9.0.176-1_amd64.deb libcudnn7_7.0.3.11-1+cuda9.0_amd64.deb libcudnn7-dev_7.0.3.11-1+cuda9.0_amd64.deb
