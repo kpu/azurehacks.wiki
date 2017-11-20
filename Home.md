@@ -219,9 +219,21 @@ sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get dist-upgrade
 sudo apt autoremove
-sudo apt-get install nvidia-384 nvidia-384-dev cuda-9-0 cmake libboost-all-dev zlib1g-dev doxygen bc python-pip python-numpy python-numexpr cython python-tables unzip parallel google-perftools libgoogle-perftools-dev python-websocket python3-websocket pv
+sudo apt-get install nvidia-384 nvidia-384-dev cuda-9-0 cmake libboost-all-dev zlib1g-dev doxygen bc python-pip python-numpy python-numexpr cython python-tables unzip parallel google-perftools libgoogle-perftools-dev python-websocket python3-websocket pv libssl-dev
 ```
 Note that Ubuntu server 16.04 does not have a theano package.  
+
+Marian:
+```bash
+sudo mkdir /mt
+sudo chown $USER /mt
+cd /mt
+git clone https://github.com/marian-nmt/marian-dev
+cd marian-dev
+mkdir build
+cmake ..
+make -j 24
+```
 
 # Issues
 ## Connection Dropping
