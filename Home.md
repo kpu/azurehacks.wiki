@@ -25,7 +25,7 @@ Azure's multi-GPU performance is terrible for some reason:
 |3        |1.57   |
 |4        |1.64   |
 
-Therefore we recommend lots of single-GPU instances.  If you'd like to verify Azure's terrible multi-GPU performance even with independent processes, here's how.  It's 6 cores per GPU.  So Standard_NV6 is one GPU, Standard_NV12 is two GPUs, and Standard_NV24 is four GPUs.  
+This was measured using independent Marian processes attached to independent GPUs.  Therefore we recommend lots of single-GPU instances.  If you'd like to verify Azure's terrible multi-GPU performance even with independent processes, here's how.  It's 6 cores per GPU.  So Standard_NV6 is one GPU, Standard_NV12 is two GPUs, and Standard_NV24 is four GPUs.  
 
 ## Regions
 
