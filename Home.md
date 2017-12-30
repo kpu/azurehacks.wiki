@@ -12,11 +12,17 @@ We typically use H16 instances for CPU and NV6 instances for GPU.
 
 ## GPUs
 
-Short version: use NV6 instances in ``westus2``, costing $1.093/hr/GPU.  And only use one GPU per VM.  
+|Model|Azure name|Cost/hr|Region|Note|
+|-----|----------|-------|------|----|
+|V100 |Standard_NC6s_v3|1.53|eastus|Cheaper because it's in preview.  But we can only use 4 at once.|
+|P100 |Standard_NC6s_v2|2.07|eastus|66 at once.|
+|M60  |Standard_NV6|1.093|westus2|Cheapest M60 location.|
+|M60  |Standard_NV6|1.14|eastus||
+|M60  |Standard_NV6|1.15|southcentralus||
+|K80  |Standard_NC6|0.90|westus2||
+|K80  |Standard_NC6|0.90|eastus||
 
-Azure has two GPU models: M60 (they call it NV6) and K80 (they call it NC6).  These are scattered through regions and have different [prices](https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux).  The cheapest region for M60s is ``westus2``, costing $1.093/hr/GPU.  There are several cheapest regions for K80 GPUs including ``westus2``, costing $0.90/hr/GPU.  
-
-Azure's multi-GPU performance is terrible for some reason:
+Only use one GPU per VM (the 6 here refers to 6 CPU cores attached to one GPU).  Azure's multi-GPU performance is terrible for some reason:
 
 |GPU count|Work Done|
 |---------|---------|
