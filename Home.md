@@ -8,8 +8,6 @@ This guide assumes you received ``~/.azure`` from Kenneth or have run ``az login
 
 Prices: https://azure.microsoft.com/en-gb/pricing/details/virtual-machines/linux/
 
-We typically use H16 instances for CPU and NV6 instances for GPU.  
-
 ## GPUs
 
 |Model|Azure name|Cost/hr|Region|Note|
