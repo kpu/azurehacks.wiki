@@ -23,7 +23,7 @@ Prices: https://azure.microsoft.com/en-gb/pricing/details/virtual-machines/linux
 
 It's 6 cores per GPU.  So Standard_NV6 is one GPU, Standard_NV12 is two GPUs, and Standard_NV24 is four GPUs.  
 
-Azure used to have terrible multi-GPU performance, but this is now fixed.  
+Azure's multi-GPU performance is now reasonable.  
 
 ## Regions
 
