@@ -21,16 +21,9 @@ Prices: https://azure.microsoft.com/en-gb/pricing/details/virtual-machines/linux
 |K80  |Standard_NC6|0.90|westus2||
 |K80  |Standard_NC6|0.90|eastus||
 
-Only use one GPU per VM (the 6 here refers to 6 CPU cores attached to one GPU).  Azure's multi-GPU performance is terrible for some reason:
+It's 6 cores per GPU.  So Standard_NV6 is one GPU, Standard_NV12 is two GPUs, and Standard_NV24 is four GPUs.  
 
-|GPU count|Work Done|
-|---------|---------|
-|1        |1        |
-|2        |1.42     |
-|3        |1.57     |
-|4        |1.64     |
-
-This was measured using independent Marian processes attached to independent GPUs.  Therefore we recommend lots of single-GPU instances.  If you'd like to verify Azure's terrible multi-GPU performance even with independent processes, here's how.  It's 6 cores per GPU.  So Standard_NV6 is one GPU, Standard_NV12 is two GPUs, and Standard_NV24 is four GPUs.  
+Azure used to have terrible multi-GPU performance, but this is now fixed.  
 
 ## Regions
 
