@@ -12,7 +12,7 @@ Prices: https://azure.microsoft.com/en-gb/pricing/details/virtual-machines/linux
 
 |Model|Azure name|Cost/hr|Region|Note|
 |-----|----------|-------|------|----|
-|V100 |Standard_NC6s_v3|1.53|eastus|Cheaper because it's in preview.  But we can only use 4 at once.|
+|V100 |Standard_NC6s_v3|3.06|eastus|4 at once.|
 |P100 |Standard_NC6s_v2|2.07|eastus|66 at once.|
 |P40  |Standard_ND6s|2.07|eastus||
 |M60  |Standard_NV6|1.093|westus2|Cheapest M60 location.|
