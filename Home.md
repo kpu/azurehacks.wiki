@@ -27,15 +27,15 @@ Azure's multi-GPU performance is now reasonable.
 
 ## Regions
 
-Azure has a bunch of different data centers.  The ones we use most often are ``westus2``, ``eastus``, and ``southcentralus``.  GPUs are cheapest in ``westus2``; K80s cost the same in ``eastus``.  
+Azure has a bunch of different data centers.  The ones we use most often are ``westus2``, ``eastus``, and ``southcentralus``.  M60s are cheapest in ``westus2``; K80s cost the same in ``eastus``.  
 
 # Resource groups
 
 Create a resource group.  This bundles storage, VMs, network, etc into one thing.  The nice property here is that people will know what stuff is yours.  And you can delete the whole thing atomically.  You might want to have multiple of these to separate experiments.  Please put your name in the name of the group so Kenneth knows who to blame.  
 ```bash
-az group create -l westus2 -n ${USER}-foo
+az group create -l eastus -n ${USER}-foo
 ```
-Notice how I've selected region ``westus2``.  Anything else you create in that resource group will default to that region.  
+Notice how I've selected region ``eastus``.  Anything else you create in that resource group will default to that region.  
 
 If you want to delete everything under that (including stopping VMs), you can do
 ```bash
@@ -52,9 +52,9 @@ Create a scale set.  This one launches with 2 nodes.  Get ``azurehacks`` from ht
 ```bash
 azurehacks/vmss_create.sh --resource-group ${USER}-foo \
   --name ${USER}-scale --ssh-key-value ~/.ssh/id_rsa.pub \ 
-  --instance-count 2 --vm-sku Standard_H16 \
-  -l westus2 \
-  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20171111-westus2
+  --instance-count 2 --vm-sku Standard_NC6s_v2 \
+  -l eastus \
+  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20180515-eastus
 ```
 The region appears twice: `-l westus2` and the image ends with `20171111-westus2`.  The base image has to be in the same region as the place you launch your VM (otherwise you will get a message `The template deployment`... failed).  Other regions you where I've copied the base image are `eastus` and `southcentralus`.  If you want more choices than those options, see the section "Copying image to another region".  
 
@@ -124,10 +124,10 @@ Prefer scale sets instead.  We have a quota of IP addresses.  A scale set takes 
 Edit this command.  You probably want to change the hostname.  Notice I've also configured the user name to match your current login (but you might need to change it to 6 characters minimum length).  You should change the ssh key location, which can either be a file or just the entire contents of the id_rsa.pub file.  
 ```bash
 az vm create --resource-group ${USER}-foo --name hostname \
-  --storage-sku Standard_LRS --size Standard_NV6 \
+  --storage-sku Standard_LRS --size Standard_NC6s_v2 \
   --admin-username $USER --ssh-key-value ~/.ssh/id_rsa.pub \
-  -l westus2 \
-  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20171111-westus2
+  -l eastus \
+  --image /subscriptions/$(cut -d \" -f 6 ~/.azure/azureProfile.json)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20180515-eastus
 ```
 
 That will take about a minute to run and then print a JSON object including a public IP address.  
