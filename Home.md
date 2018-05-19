@@ -54,7 +54,7 @@ azurehacks/vmss_create.sh --resource-group ${USER}-foo \
   --name ${USER}-scale --ssh-key-value ~/.ssh/id_rsa.pub \ 
   --instance-count 2 --vm-sku Standard_NC6s_v2 \
   -l eastus \
-  --image /subscriptions/$(az account show --query id -o tsv)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20180515-eastus
+  --image /subscriptions/$(az account show --query id -o tsv)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20180517-eastus
 ```
 The region appears twice: `-l westus2` and the image ends with `20171111-westus2`.  The base image has to be in the same region as the place you launch your VM (otherwise you will get a message `The template deployment`... failed).  Other regions you where I've copied the base image are `eastus` and `southcentralus`.  If you want more choices than those options, see the section "Copying image to another region".  
 
@@ -127,7 +127,7 @@ az vm create --resource-group ${USER}-foo --name hostname \
   --storage-sku Standard_LRS --size Standard_NC6s_v2 \
   --admin-username $USER --ssh-key-value ~/.ssh/id_rsa.pub \
   -l eastus \
-  --image /subscriptions/$(az account show --query id -o tsv)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20180515-eastus
+  --image /subscriptions/$(az account show --query id -o tsv)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20180517-eastus
 ```
 
 That will take about a minute to run and then print a JSON object including a public IP address.  
