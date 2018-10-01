@@ -56,7 +56,7 @@ azurehacks/vmss_create.sh --resource-group ${USER}-foo \
   -l eastus \
   --image /subscriptions/$(az account show --query id -o tsv)/resourceGroups/heafield-imaging/providers/Microsoft.Compute/images/20181001-eastus
 ```
-The region appears twice: `-l eastus` and the image ends with `20181001-eastus`.  The base image has to be in the same region as the place you launch your VM (otherwise you will get a message `The template deployment`... failed).  Other regions `westus2` and `southcentralus` have the slightly older version like `20180517-westus2` and you should complain to Kenneth to copy the newer to those regions.  If you want more choices than those options, see the section "Copying image to another region".  
+The region appears twice: `-l eastus` and the image ends with `20181001-eastus`.  The base image has to be in the same region as the place you launch your VM (otherwise you will get a message `The template deployment`... failed).  Other regions `westus2` and `southcentralus` have the slightly older version like `20180517-westus2`.  If you want the latest version there, complain to Kenneth who was too lazy to copy it at the time.  If you want more choices than those options, see the section "Copying image to another region".  
 
 This internally called (so you don't have to)
 ```bash
